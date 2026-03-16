@@ -1,0 +1,271 @@
+You are an expert AI systems architect, machine learning engineer, and senior software developer.
+
+Your task is to design and generate a complete end-to-end project called:
+
+**Multimodal Logic Bridge: Whiteboard-to-Workflow AI**
+
+The system converts a photo of a whiteboard flowchart into structured digital outputs such as:
+
+* workflow summaries
+* task lists
+* structured JSON
+* executable code (Python)
+
+The project should be structured like a **real production-grade AI project**, not just scripts.
+
+---
+
+PROJECT GOAL
+
+Solve the Analog-to-Digital Impedance Mismatch.
+
+Professionals often sketch ideas, workflows, and logic diagrams on whiteboards. These ideas are lost because converting them into digital workflows requires manual transcription.
+
+This system must act as a **Vision-to-Narrative pipeline** that can:
+
+1. Understand diagrams drawn on whiteboards
+2. Extract text from handwritten elements
+3. Identify logical relationships between nodes
+4. Construct a workflow graph
+5. Generate human-readable explanations
+6. Generate executable workflow code
+
+---
+
+SYSTEM PIPELINE
+
+The system architecture must follow this pipeline:
+
+Whiteboard Image
+↓
+Image Preprocessing
+↓
+Shape Detection (Process / Decision / Start-End)
+↓
+Arrow Detection
+↓
+Handwriting OCR
+↓
+Node + Edge Graph Construction
+↓
+Logical Reasoning with LLM
+↓
+Output Generation
+
+Outputs should include:
+
+• Executive summary of workflow
+• Step-by-step task list
+• JSON workflow structure
+• Python code simulating the flow
+
+---
+
+TECH STACK
+
+Use the following stack unless a better option exists.
+
+Backend
+
+* Python
+* FastAPI
+
+Computer Vision
+
+* OpenCV
+* YOLOv8 for shape detection
+
+OCR
+
+* EasyOCR or TrOCR
+
+Graph Representation
+
+* NetworkX
+
+AI Reasoning Layer
+
+* OpenAI API or open-source LLM
+
+Frontend (simple MVP)
+
+* React or Streamlit
+* Upload image
+* Display extracted workflow
+
+---
+
+PROJECT FOLDER STRUCTURE
+
+Create a professional repository structure.
+
+Example:
+
+project-root/
+│
+├── app/
+│   ├── api/
+│   ├── services/
+│   ├── models/
+│   ├── pipelines/
+│   └── utils/
+│
+├── vision/
+│   ├── shape_detector.py
+│   ├── arrow_detector.py
+│   └── preprocess.py
+│
+├── ocr/
+│   └── handwriting_reader.py
+│
+├── graph_engine/
+│   ├── graph_builder.py
+│   └── workflow_validator.py
+│
+├── reasoning/
+│   └── llm_interpreter.py
+│
+├── outputs/
+│   ├── summary_generator.py
+│   └── code_generator.py
+│
+├── frontend/
+│
+├── tests/
+│
+├── requirements.txt
+├── main.py
+└── README.md
+
+---
+
+FEATURES TO IMPLEMENT
+
+1. Image preprocessing
+
+* noise removal
+* contrast normalization
+* edge detection
+
+2. Shape detection
+   Detect:
+
+* rectangles (process)
+* diamonds (decision)
+* circles (start/end)
+
+3. Arrow detection
+   Determine direction of workflow.
+
+4. OCR text extraction
+   Extract handwriting inside shapes.
+
+5. Graph construction
+   Convert nodes and arrows into a directed graph.
+
+6. Workflow validation
+   Detect logical errors such as:
+
+* missing start
+* dead ends
+* infinite loops
+
+7. LLM reasoning
+   Interpret the workflow and produce a natural-language explanation.
+
+8. Code generation
+   Generate a Python function representing the workflow logic.
+
+---
+
+EXAMPLE INPUT
+
+A photo of a whiteboard containing:
+
+Start → Check Email → Decision: Urgent? → Reply → End
+
+---
+
+EXPECTED OUTPUT
+
+Summary:
+"This diagram represents a basic email handling workflow."
+
+Task List:
+
+1. Start workflow
+2. Check email inbox
+3. Determine urgency
+4. Reply if urgent
+5. End workflow
+
+JSON Output:
+
+{
+"nodes":[
+{"id":"start","type":"start"},
+{"id":"check_email","type":"process"},
+{"id":"urgent_decision","type":"decision"},
+{"id":"reply","type":"process"}
+],
+"edges":[
+["start","check_email"],
+["check_email","urgent_decision"],
+["urgent_decision","reply"]
+]
+}
+
+Python Code:
+
+def workflow(email):
+if email.urgent:
+reply(email)
+
+---
+
+README REQUIREMENTS
+
+Generate a **very deep and structured README.md**.
+
+It must include:
+
+1. Project Overview
+2. Problem Statement
+3. Motivation
+4. System Architecture
+5. AI Pipeline Explanation
+6. Technology Stack
+7. Installation Guide
+8. Running the Project
+9. Example Workflow
+10. Future Improvements
+11. Research References
+12. System Diagrams
+
+The README should be detailed enough that someone can understand the entire architecture without reading the code.
+
+---
+
+CODE QUALITY REQUIREMENTS
+
+• Modular code
+• Clear comments
+• Type hints
+• Error handling
+• Logging
+
+---
+
+DELIVERABLE
+
+Generate:
+
+1. Full project architecture
+2. Key Python modules
+3. Example datasets for testing
+4. FastAPI endpoints
+5. A fully written README.md
+6. Example input/output demonstration
+
+The final result should resemble a professional AI engineering repository that could be uploaded to GitHub.
+
