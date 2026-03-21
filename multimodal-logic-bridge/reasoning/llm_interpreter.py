@@ -10,6 +10,10 @@ import json
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass
 import logging
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 from app.models.schemas import WorkflowGraph, NodeType
 
