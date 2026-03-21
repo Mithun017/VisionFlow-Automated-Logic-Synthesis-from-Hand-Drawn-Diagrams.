@@ -7,7 +7,7 @@ for whiteboard images to optimize them for downstream processing.
 
 import cv2
 import numpy as np
-from typing import Tuple, Optional, Dict, Any
+from typing import Tuple, Optional, Dict, Any, List
 import logging
 
 logger = logging.getLogger(__name__)

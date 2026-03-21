@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     anthropic_api_key: Optional[str] = Field(default=None, env="ANTHROPIC_API_KEY")
     anthropic_model: str = Field(default="claude-3-opus-20240229", env="ANTHROPIC_MODEL")
 
+    # Google Gemini
+    google_api_key: Optional[str] = Field(default=None, env="GOOGLE_API_KEY")
+    google_model: str = Field(default="gemini-1.5-pro", env="GOOGLE_MODEL")
+
     # OCR
     ocr_backend: str = Field(default="easyocr", env="OCR_BACKEND")
     ocr_languages: List[str] = Field(default=["en"], env="OCR_LANGUAGES")

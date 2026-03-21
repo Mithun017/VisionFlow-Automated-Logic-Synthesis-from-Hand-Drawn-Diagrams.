@@ -14,7 +14,7 @@ from app.models.schemas import WorkflowGraph, ValidationReport, ProcessingResult
 from graph_engine.workflow_validator import WorkflowValidator
 from outputs.summary_generator import SummaryGenerator
 from outputs.code_generator import CodeGenerator
-from reasoning.llm_interpreter import LLMInterpreter
+from reasoning.llm_interpreter import LLMInterpreter, FallbackInterpreter
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +37,13 @@ class WorkflowService:
         self.validator = WorkflowValidator()
         self.summary_generator = SummaryGenerator()
         self.code_generator = CodeGenerator()
-        self.llm_interpreter = LLMInterpreter()
+
+        # Gracefully handle missing LLM API keys
+        try:
+            self.llm_interpreter = LLMInterpreter()
+        except Exception as e:
+            logger.warning(f"LLM not available ({e}), using fallback interpreter.")
+            self.llm_interpreter = FallbackInterpreter()
 
     async def store(self, result: ProcessingResult) -> str:
         """

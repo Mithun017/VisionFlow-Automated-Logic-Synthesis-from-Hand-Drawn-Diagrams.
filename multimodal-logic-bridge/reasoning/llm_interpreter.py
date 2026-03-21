@@ -19,8 +19,8 @@ logger = logging.getLogger(__name__)
 @dataclass
 class LLMConfig:
     """Configuration for LLM client."""
-    provider: str = "openai"  # openai, anthropic, local
-    model: str = "gpt-4"
+    provider: str = os.getenv("LLM_PROVIDER", "google")  # google, openai, anthropic, local
+    model: str = os.getenv("LLM_MODEL", "gemini-1.5-pro")
     api_key: Optional[str] = None
     temperature: float = 0.3
     max_tokens: int = 2000
@@ -46,12 +46,41 @@ class LLMInterpreter:
             config: LLM configuration
         """
         self.config = config or LLMConfig()
+        
+        # Determine provider automatically if not specified
+        if not os.getenv("LLM_PROVIDER"):
+            if os.getenv("GOOGLE_API_KEY"):
+                self.config.provider = "google"
+                self.config.model = os.getenv("GOOGLE_MODEL", "gemini-1.5-pro")
+            elif os.getenv("OPENAI_API_KEY"):
+                self.config.provider = "openai"
+                self.config.model = os.getenv("OPENAI_MODEL", "gpt-4")
+            elif os.getenv("ANTHROPIC_API_KEY"):
+                self.config.provider = "anthropic"
+                self.config.model = os.getenv("ANTHROPIC_MODEL", "claude-3-opus-20240229")
+
         self.client = None
         self._initialize_client()
 
     def _initialize_client(self):
         """Initialize the LLM client based on configuration."""
-        if self.config.provider == "openai":
+        if self.config.provider == "google":
+            try:
+                import google.generativeai as genai
+                api_key = self.config.api_key or os.getenv("GOOGLE_API_KEY")
+                if not api_key:
+                    raise ValueError("GOOGLE_API_KEY not found in environment")
+                genai.configure(api_key=api_key)
+                self.client = genai.GenerativeModel(self.config.model)
+                logger.info(f"Initialized Google Gemini client with model {self.config.model}")
+            except ImportError:
+                logger.error("google-generativeai package not installed. Install with: pip install google-generativeai")
+                raise
+            except Exception as e:
+                logger.error(f"Failed to initialize Gemini: {e}")
+                raise
+
+        elif self.config.provider == "openai":
             try:
                 import openai
                 self.client = openai.OpenAI(
@@ -257,7 +286,9 @@ Provide a clear, accurate answer based on the workflow structure."""
 
     def _call_llm(self, prompt: str) -> str:
         """Call the LLM with the given prompt."""
-        if self.config.provider == "openai":
+        if self.config.provider == "google":
+            return self._call_gemini(prompt)
+        elif self.config.provider == "openai":
             return self._call_openai(prompt)
         elif self.config.provider == "anthropic":
             return self._call_anthropic(prompt)
@@ -265,6 +296,21 @@ Provide a clear, accurate answer based on the workflow structure."""
             return self._call_local(prompt)
         else:
             raise ValueError(f"Unknown provider: {self.config.provider}")
+
+    def _call_gemini(self, prompt: str) -> str:
+        """Call Google Gemini API."""
+        try:
+            response = self.client.generate_content(
+                prompt,
+                generation_config={
+                    "temperature": self.config.temperature,
+                    "max_output_tokens": self.config.max_tokens,
+                }
+            )
+            return response.text
+        except Exception as e:
+            logger.error(f"Gemini API error: {e}")
+            return f"Error calling Gemini: {str(e)}"
 
     def _call_openai(self, prompt: str) -> str:
         """Call OpenAI API."""
