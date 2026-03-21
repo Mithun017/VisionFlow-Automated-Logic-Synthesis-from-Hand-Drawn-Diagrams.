@@ -15,12 +15,12 @@ powershell -Command "Get-NetTCPConnection -LocalPort 8001, 3001 -ErrorAction Sil
 timeout /t 1 /nobreak > nul
 
 :: Step 1: Start Backend (FastAPI)
-echo [+] Starting Backend (FastAPI)...
-start "VisionFlow: Backend" cmd /k "cd /d \"%PROJECT_DIR%multimodal-logic-bridge\" && python main.py"
+echo [+] Starting Backend (FastAPI on port 8001)...
+start "VisionFlow: Backend" /d "%PROJECT_DIR%multimodal-logic-bridge" cmd /k "python main.py"
 
-:: Step 2: Start Frontend (React)
+:: Step 2: Start Frontend (React on port 3001)
 echo [+] Starting Frontend (React on port 3001)...
-start "VisionFlow: Frontend" cmd /k "cd /d \"%PROJECT_DIR%multimodal-logic-bridge\frontend\" && set PORT=3001 && npm start"
+start "VisionFlow: Frontend" /d "%PROJECT_DIR%multimodal-logic-bridge\frontend" cmd /k "set PORT=3001 && npm start"
 
 :: Step 3: Wait and Launch Browser
 echo.
